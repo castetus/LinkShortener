@@ -4,3 +4,7 @@ COPY . .
 RUN mvn -B clean verify
 
 FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+COPY --from=build /app/config.properties config.properties
+ENTRYPOINT ["java", "-jar", "app.jar"]
