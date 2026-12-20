@@ -21,3 +21,10 @@ jobs:
 
       - name: Build, lint and test
         run: mvn -B clean verify
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: LinkShortener
+          path: target/*.jar
+          if-no-files-found: error
