@@ -28,3 +28,13 @@ jobs:
           name: LinkShortener
           path: target/*.jar
           if-no-files-found: error
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build Docker image
+        run: docker build -t link-shortener:build-${{ github.sha }} .
